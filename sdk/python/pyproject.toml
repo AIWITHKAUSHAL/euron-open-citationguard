@@ -1,0 +1,41 @@
+[project]
+name = "euron-citationguard"
+version = "0.1.0"
+description = "Python client and CLI for Euron Open CitationGuard: verify a document's citations and the claims attributed to them against a running CitationGuard server."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "citationguard",
+  "httpx>=0.28",
+  "click>=8.1",
+]
+
+[project.scripts]
+citationguard-cli = "citationguard_cli.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/citationguard_sdk", "src/citationguard_cli"]
+
+[tool.uv.sources]
+citationguard = { path = "../../apps/api", editable = true }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.mypy]
+strict = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "pytest-asyncio>=0.25", "ruff>=0.8", "mypy>=1.14"]

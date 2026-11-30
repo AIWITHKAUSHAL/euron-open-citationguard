@@ -1,0 +1,14 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Floci overlay: intentionally empty for 0.1.0.
+#
+# CitationGuard has no AWS-API dependency in its application code: no object storage,
+# no KMS, no queue service (the verification queue is Postgres `FOR UPDATE SKIP
+# LOCKED`), no secrets manager (secrets come from env). Every other Euron Open project
+# in this program provisions an emulated-AWS overlay here because its app code talks to
+# S3/KMS/SQS; CitationGuard's compose.yaml on its own is already the complete local
+# stack. This file exists only so `make up` (compose.yaml + compose.floci.yaml) and
+# `make tf-aws-on-floci` keep the same shape as every sibling project; the aws-dev and
+# aws-prod Terraform environments (infra/terraform/envs/) still provision the database
+# and cache themselves (RDS Postgres, ElastiCache Redis) against real or emulated AWS,
+# tracked as roadmap infrastructure work, not part of this project's e2e/QA build.
+# ─────────────────────────────────────────────────────────────────────────────
